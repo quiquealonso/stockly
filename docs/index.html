@@ -279,6 +279,78 @@
     .js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
     .js [data-reveal].is-in { opacity: 1; transform: none; }
 
+    /* ---------- Animaciones ---------- */
+
+    /* Menú: la sección en la que estás */
+    .nav-links a.is-active { color: var(--ink); background: var(--surface-2); }
+
+    /* Hero: el título sube palabra a palabra y el resto entra escalonado */
+    .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0 0.08em 0.12em; margin: 0 -0.08em -0.12em; }
+    .w > i { display: inline-block; font-style: inherit; transform: translateY(110%); transition: transform 1s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
+    .hero-ready .hero h1 .w > i,
+    .head.is-in .w > i,
+    .cta.is-in .w > i { transform: none; }
+    .js .hero [data-intro] { opacity: 0; transform: translateY(18px); animation: intro-up 0.9s var(--ease) forwards; animation-delay: var(--d, 0s); }
+    @keyframes intro-up { to { opacity: 1; transform: none; } }
+
+    /* El móvil del hero se inclina un poco con el ratón */
+    .showcase .phone { transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.6s var(--ease); }
+
+    /* Tarjetas y pasos: entran uno detrás de otro */
+    .features [data-reveal]:nth-child(2), .steps [data-reveal]:nth-child(2), .setup [data-reveal]:nth-child(2) { transition-delay: 0.08s; }
+    .features [data-reveal]:nth-child(3), .steps [data-reveal]:nth-child(3), .setup [data-reveal]:nth-child(3) { transition-delay: 0.16s; }
+    .features [data-reveal]:nth-child(4), .steps [data-reveal]:nth-child(4), .setup [data-reveal]:nth-child(4) { transition-delay: 0.24s; }
+    .features [data-reveal]:nth-child(5), .steps [data-reveal]:nth-child(5) { transition-delay: 0.32s; }
+    .steps [data-reveal]:nth-child(6) { transition-delay: 0.4s; }
+
+    /* El vídeo se acerca mientras haces scroll */
+    .js .video-card[data-reveal].is-in { transform: perspective(1200px) scale(var(--vs, 1)) rotateX(var(--vr, 0deg)); transform-origin: 50% 0; transition: opacity 0.8s var(--ease); }
+
+    /* Mini app de stock: el número late cuando cambia */
+    .stepper b.bump { animation: bump 0.45s var(--ease); }
+    @keyframes bump { 40% { transform: scale(1.25); color: var(--accent-text); } }
+
+    /* Un toque en «+»: un punto recorre el flujo hasta el historial */
+    .flow { position: relative; }
+    .packet { position: absolute; top: 1.2rem; left: calc(1.6rem - 5px); width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); opacity: 0; }
+    .card.is-in .packet { animation: packet 3.6s var(--ease) infinite 0.6s; }
+    @keyframes packet {
+      0% { opacity: 0; transform: translateY(0); }
+      8% { opacity: 1; }
+      45% { transform: translateY(calc(var(--flow-h, 220px) * 0.5)); }
+      55% { transform: translateY(calc(var(--flow-h, 220px) * 0.5)); }
+      92% { opacity: 1; transform: translateY(var(--flow-h, 220px)); }
+      100% { opacity: 0; transform: translateY(var(--flow-h, 220px)); }
+    }
+    .card.is-in .node--db { animation: db-glow 3.6s ease infinite 0.6s; }
+    @keyframes db-glow { 42%, 58% { box-shadow: 0 0 0 4px var(--accent-soft), 0 10px 30px -10px rgba(124, 58, 237, 0.6); } }
+
+    /* Recorrido: el móvil fijo cambia de captura según el paso */
+    .tour { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+    .tour-steps { margin: 0; padding: 0; list-style: none; }
+    .tour-step { display: flex; flex-direction: column; justify-content: center; min-height: 62vh; padding: 1.5rem 0 1.5rem 1.6rem; border-left: 2px solid var(--line); opacity: 0.35; transition: opacity 0.5s var(--ease), border-color 0.5s var(--ease); }
+    .tour-step.is-active { opacity: 1; border-color: var(--accent); }
+    .tour-num { font-family: var(--mono); font-size: 0.82rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent-text); }
+    .tour-step h3 { margin: 0.5rem 0 0.7rem; font-size: clamp(1.6rem, 3vw, 2.3rem); }
+    .tour-step p { max-width: 32rem; font-size: 1.08rem; }
+    .tour-stage { position: sticky; top: max(6rem, calc(50vh - 340px)); display: grid; justify-items: center; gap: 1.3rem; }
+    /* Misma proporción que las capturas (380 × 680) para que no se recorten por los lados */
+    .phone--tour { width: 300px; height: 519px; overflow: hidden; }
+    .phone--tour::after { display: none; }
+    .phone.phone--tour img { position: absolute; inset: 11px; width: calc(100% - 22px); height: calc(100% - 22px); opacity: 0; transform: scale(1.12); transition: opacity 0.6s var(--ease), transform 0.9s var(--ease); }
+    .phone.phone--tour img.is-on { opacity: 1; transform: scale(1.06); }
+    .tour-progress { display: flex; gap: 0.4rem; }
+    .tour-progress i { width: 0.5rem; height: 0.5rem; border-radius: 99px; background: var(--line-strong); transition: width 0.5s var(--ease), background 0.3s; }
+    .tour-progress i.is-on { width: 1.8rem; background: var(--accent); }
+    .tour-inline { display: none; }
+
+    @media (max-width: 960px) {
+      .tour { grid-template-columns: minmax(0, 1fr); }
+      .tour-stage { display: none; }
+      .tour-step { min-height: 0; padding-block: 1.2rem; opacity: 1; }
+      .tour-inline { display: block; width: min(240px, 70%); margin-top: 1.1rem; border-radius: 26px; border: 6px solid var(--surface); box-shadow: var(--shadow-lg); }
+    }
+
     /* ---------- Responsive ---------- */
     @media (max-width: 960px) {
       .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -307,6 +379,9 @@
       html { scroll-behavior: auto; }
       .float { animation: none; }
       .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+      .js .hero [data-intro] { opacity: 1; transform: none; animation: none; }
+      .w > i, .phone.phone--tour img, .tour-step { transition: none; }
+      .card.is-in .packet, .card.is-in .node--db { animation: none; }
     }
   </style>
 </head>
@@ -341,19 +416,19 @@
 
   <main>
     <section class="hero wrap" aria-labelledby="hero-title">
-      <a class="badge" href="demo/"><b>Nuevo</b> Pruébala en vivo, sin registro →</a>
+      <a class="badge" href="demo/" data-intro><b>Nuevo</b> Pruébala en vivo, sin registro →</a>
       <h1 id="hero-title">El almacén de tu restaurante, en el <span class="serif grad">bolsillo</span></h1>
-      <p class="hero-lead">
+      <p class="hero-lead" data-intro>
         Stockly lleva el stock con botones −/+, suma los pedidos de tus proveedores de una vez, descuenta
         el consumo de cada evento y guarda el historial de cada movimiento.
       </p>
-      <div class="actions">
+      <div class="actions" data-intro>
         <a class="btn btn--primary" href="demo/">Abrir la demo
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn--secondary" href="#video">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Ver el vídeo</a>
       </div>
-      <p class="note">Datos ficticios · funciona entera en tu navegador</p>
+      <p class="note" data-intro>Datos ficticios · funciona entera en tu navegador</p>
 
       <div class="showcase" data-reveal>
         <div class="phone">
@@ -443,18 +518,59 @@
 
     <section id="pantallas" class="wrap">
       <div class="head" data-reveal>
-        <span class="eyebrow">Pantallas</span>
-        <h2>Hecha para el <span class="serif grad">móvil</span>, primero</h2>
-        <p>Botones de 44 px como mínimo, textos a 16 px y respeto por el notch y la barra de gestos. Desliza para ver más.</p>
+        <span class="eyebrow">Recorrido</span>
+        <h2>Un día en el almacén, <span class="serif grad">pantalla a pantalla</span></h2>
+        <p>Baja despacio: el móvil va cambiando según lo que lees. Todas son capturas de la app.</p>
       </div>
-      <div class="screens" data-reveal>
-        <div class="shots">
-          <figure><img src="assets/capturas/stock.jpg" alt="Lista de stock con botones −/+" /><figcaption>Stock</figcaption></figure>
-          <figure><img src="assets/capturas/bajo-minimos.jpg" alt="Productos bajo mínimos" /><figcaption>Bajo mínimos</figcaption></figure>
-          <figure><img src="assets/capturas/proveedor.jpg" alt="Ficha de proveedor con pedidos favoritos y productos" /><figcaption>Proveedor</figcaption></figure>
-          <figure><img src="assets/capturas/evento.jpg" alt="Evento descontado con consumo por comensal" /><figcaption>Evento</figcaption></figure>
-          <figure><img src="assets/capturas/control.jpg" alt="Historial de movimientos" /><figcaption>Control</figcaption></figure>
-          <figure><img src="assets/capturas/categorias.jpg" alt="Lista de categorías" /><figcaption>Categorías</figcaption></figure>
+      <div class="tour">
+        <ol class="tour-steps">
+          <li class="tour-step is-active" data-step="0">
+            <span class="tour-num">01 · Stock</span>
+            <h3>Todo el almacén, con un toque</h3>
+            <p>Cada producto con su cantidad, su unidad y su mínimo. Un toque en − o + y el recuento queda al día; los toques seguidos se guardan como un solo movimiento.</p>
+            <img class="tour-inline" src="assets/capturas/stock.jpg" alt="Lista de stock con botones −/+" loading="lazy" />
+          </li>
+          <li class="tour-step" data-step="1">
+            <span class="tour-num">02 · Bajo mínimos</span>
+            <h3>Lo que hay que pedir, de un vistazo</h3>
+            <p>Un botón deja solo lo que está por debajo de su mínimo. Es la lista de la compra antes de llamar a los proveedores.</p>
+            <img class="tour-inline" src="assets/capturas/bajo-minimos.jpg" alt="Productos bajo mínimos" loading="lazy" />
+          </li>
+          <li class="tour-step" data-step="2">
+            <span class="tour-num">03 · Proveedor</span>
+            <h3>El pedido de siempre, guardado</h3>
+            <p>Cada proveedor tiene sus pedidos favoritos con sus cantidades. Se copia la lista para enviarla y, cuando llega la mercancía, «Recibido» la suma al stock de una vez.</p>
+            <img class="tour-inline" src="assets/capturas/proveedor.jpg" alt="Ficha de proveedor con pedidos favoritos y productos" loading="lazy" />
+          </li>
+          <li class="tour-step" data-step="3">
+            <span class="tour-num">04 · Evento</span>
+            <h3>Una boda, descontada en un paso</h3>
+            <p>Se apunta lo que se consume y se descuenta una sola vez. Si falta stock de algo, no descuenta nada; los comensales dan el consumo por persona como referencia.</p>
+            <img class="tour-inline" src="assets/capturas/evento.jpg" alt="Evento descontado con consumo por comensal" loading="lazy" />
+          </li>
+          <li class="tour-step" data-step="4">
+            <span class="tour-num">05 · Control</span>
+            <h3>Quién, cuándo y por qué</h3>
+            <p>Cada movimiento queda en el historial: ajuste, pedido, evento, corrección o alta. Lo escribe la base de datos, así que la app no puede saltárselo.</p>
+            <img class="tour-inline" src="assets/capturas/control.jpg" alt="Historial de movimientos" loading="lazy" />
+          </li>
+          <li class="tour-step" data-step="5">
+            <span class="tour-num">06 · Categorías</span>
+            <h3>Ordenado a tu manera</h3>
+            <p>Bebidas, carnes, despensa, limpieza… Las categorías agrupan el stock y cambian el orden de la lista con un toque.</p>
+            <img class="tour-inline" src="assets/capturas/categorias.jpg" alt="Lista de categorías" loading="lazy" />
+          </li>
+        </ol>
+        <div class="tour-stage" aria-hidden="true">
+          <div class="phone phone--tour">
+            <img class="is-on" src="assets/capturas/stock.jpg" alt="" />
+            <img src="assets/capturas/bajo-minimos.jpg" alt="" loading="lazy" />
+            <img src="assets/capturas/proveedor.jpg" alt="" loading="lazy" />
+            <img src="assets/capturas/evento.jpg" alt="" loading="lazy" />
+            <img src="assets/capturas/control.jpg" alt="" loading="lazy" />
+            <img src="assets/capturas/categorias.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="tour-progress"><i class="is-on"></i><i></i><i></i><i></i><i></i><i></i></div>
         </div>
       </div>
     </section>
@@ -494,6 +610,7 @@
         <div class="card" data-reveal>
           <span class="eyebrow">Un toque en «+»</span>
           <div class="flow">
+            <i class="packet" aria-hidden="true"></i>
             <div class="node">Móvil<small>Angular · supabase-js</small></div>
             <div class="link">rpc('adjust_stock')</div>
             <div class="node node--db">PostgreSQL<small>RLS · función atómica</small></div>
@@ -592,6 +709,131 @@
         document.getElementById('phone-shot').replaceWith(frame);
         document.getElementById('phone-hint').innerHTML = 'Es la app de verdad: tócala · <a href="demo/">pantalla completa ↗</a>';
       }
+
+      // ---------- Animaciones (con "reducir movimiento" todo queda estático) ----------
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+      var $ = function (sel, scope) { return Array.prototype.slice.call((scope || document).querySelectorAll(sel)); };
+
+      // Títulos que suben palabra a palabra. Los trozos con estilo propio
+      // (la parte en cursiva con degradado) suben enteros para no romper el degradado.
+      var splitWords = function (el) {
+        var i = 0;
+        Array.prototype.slice.call(el.childNodes).forEach(function (node) {
+          if (node.nodeType === 3) {
+            var frag = document.createDocumentFragment();
+            node.textContent.split(/(\s+)/).forEach(function (part) {
+              if (!part) return;
+              if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+              var w = document.createElement('span'); w.className = 'w';
+              var inner = document.createElement('i'); inner.textContent = part; inner.style.setProperty('--i', i++);
+              w.appendChild(inner); frag.appendChild(w);
+            });
+            node.replaceWith(frag);
+          } else if (node.nodeType === 1) {
+            var w = document.createElement('span'); w.className = 'w';
+            var inner = document.createElement('i'); inner.style.setProperty('--i', i++);
+            node.replaceWith(w); inner.appendChild(node); w.appendChild(inner);
+          }
+        });
+      };
+      if (!reduce) {
+        $('.hero h1, .head h2, .cta h2').forEach(splitWords);
+        $('.hero [data-intro]').forEach(function (el, k) { el.style.setProperty('--d', (0.35 + k * 0.1) + 's'); });
+        // Un reflow fuerza el estado inicial y la entrada empieza aunque la pestaña
+        // no esté pintando fotogramas (p. ej. abierta en segundo plano).
+        void document.body.offsetWidth;
+        setTimeout(function () { root.classList.add('hero-ready'); }, 60);
+      } else {
+        root.classList.add('hero-ready');
+      }
+
+      // Menú: marca la sección que se está leyendo.
+      var links = $('.nav-links a');
+      if ('IntersectionObserver' in window) {
+        var navIo = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            links.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('href') === '#' + e.target.id); });
+          });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        links.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); if (s) navIo.observe(s); });
+      }
+
+      // Recorrido: el móvil fijo cambia de captura según el paso que se lee.
+      var steps = $('.tour-step');
+      var shots = $('.phone--tour img');
+      var dots = $('.tour-progress i');
+      var activate = function (n) {
+        steps.forEach(function (s, k) { s.classList.toggle('is-active', k === n); });
+        shots.forEach(function (im, k) { im.classList.toggle('is-on', k === n); });
+        dots.forEach(function (d, k) { d.classList.toggle('is-on', k === n); });
+      };
+      if (steps.length && 'IntersectionObserver' in window) {
+        var tourIo = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) activate(Number(e.target.dataset.step)); });
+        }, { rootMargin: '-45% 0px -45% 0px' });
+        steps.forEach(function (s) { tourIo.observe(s); });
+      }
+
+      if (reduce) return;
+
+      // El vídeo se acerca mientras haces scroll (un cálculo por fotograma como mucho).
+      var video = document.querySelector('.video-card');
+      var queued = false;
+      var onScroll = function () {
+        queued = false;
+        if (!video) return;
+        var r = video.getBoundingClientRect();
+        var p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.75)));
+        video.style.setProperty('--vs', (0.9 + 0.1 * p).toFixed(3));
+        video.style.setProperty('--vr', (8 * (1 - p)).toFixed(2) + 'deg');
+      };
+      addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true });
+      onScroll();
+
+      // Flujo de «Un toque en +»: el punto recorre toda la altura del esquema.
+      var flow = document.querySelector('.flow');
+      if (flow) {
+        var setFlow = function () { flow.style.setProperty('--flow-h', (flow.offsetHeight - 40) + 'px'); };
+        setFlow();
+        addEventListener('resize', setFlow);
+      }
+
+      // Mini app de stock: el agua mineral sube y baja sola mientras se ve.
+      var counter = document.querySelector('.mini-row .stepper b');
+      if (counter && 'IntersectionObserver' in window) {
+        var base = Number(counter.textContent);
+        var seq = [1, 2, 1, 0, -1, 0];
+        var k = 0;
+        var timer = null;
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting && !timer) {
+              timer = setInterval(function () {
+                k = (k + 1) % seq.length;
+                counter.textContent = base + seq[k];
+                counter.classList.remove('bump'); void counter.offsetWidth; counter.classList.add('bump');
+              }, 1400);
+            } else if (!e.isIntersecting && timer) {
+              clearInterval(timer); timer = null;
+            }
+          });
+        }).observe(counter);
+      }
+
+      // El móvil del hero se inclina un poco siguiendo al ratón.
+      var phone = document.querySelector('.showcase .phone');
+      if (phone && fine) {
+        var tq = false; var mx = 0; var my = 0;
+        var tilt = function () {
+          tq = false;
+          phone.style.setProperty('--ry', ((mx / innerWidth - 0.5) * 10).toFixed(2) + 'deg');
+          phone.style.setProperty('--rx', (-(my / innerHeight - 0.5) * 7).toFixed(2) + 'deg');
+        };
+        addEventListener('pointermove', function (e) { mx = e.clientX; my = e.clientY; if (!tq) { tq = true; requestAnimationFrame(tilt); } }, { passive: true });
+      }
+
     })();
   </script>
 </body>
